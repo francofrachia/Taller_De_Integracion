@@ -1,335 +1,365 @@
 /* ==========================================================================
-   ServerError Component Styles
+   ServerError Component — BloqueMundo Dark Baseplate & Tactile LEGO System
    ========================================================================== */
 
 .server-error-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 70vh;
-  padding: 80px 24px;
+  min-height: calc(100vh - 180px);
+  padding: 40px 20px 72px;
   width: 100%;
-  position: relative;
-  overflow: hidden;
-  background: radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.03) 0%, transparent 70%);
 }
 
-.error-card-glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 28px;
-  padding: 60px 48px;
-  text-align: center;
-  max-width: 580px;
-  width: 100%;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.06), 
-              0 0 0 1px rgba(0, 0, 0, 0.02),
-              inset 0 1px 0 rgba(255, 255, 255, 0.8);
+/* Escenario principal inspirado en .catalog-hero-strip */
+.se-stage {
   position: relative;
+  width: 100%;
+  max-width: 1060px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #262626 55%, #171717 100%);
+  border-radius: 24px;
+  padding: 56px 60px;
   overflow: hidden;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  margin: 0 auto;
-  z-index: 10;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.16), 0 4px 16px rgba(0, 0, 0, 0.08);
+  color: #ffffff;
 }
 
-/* Glowing top stripe */
-.error-card-glass::before {
+/* Textura sutil de studs LEGO (igual que el hero del catálogo) */
+.se-stage::before {
   content: '';
   position: absolute;
-  top: 0; left: 0; right: 0; height: 6px;
-  background: linear-gradient(90deg, #ffcf00, #ff5e62, #007bff, #ffcf00);
-  background-size: 300% 100%;
-  animation: borderGlow 6s linear infinite;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 215, 0, 0.065) 2px,
+    transparent 2px
+  );
+  background-size: 24px 24px;
+  pointer-events: none;
 }
 
-@keyframes borderGlow {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 300% 50%; }
+/* Barra lateral amarilla característica de BloqueMundo */
+.se-stage::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 16%;
+  height: 68%;
+  width: 4px;
+  background: linear-gradient(180deg, transparent, #ffd700, transparent);
+  border-radius: 0 4px 4px 0;
 }
 
-/* Illustration Animations */
-.error-illustration-wrapper {
-  margin-bottom: 30px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.05));
-}
-
-.error-svg {
-  overflow: visible;
-}
-
-/* Lego Block Animations */
-.left-block {
-  animation: leftBlockShake 6s ease-in-out infinite alternate;
-  transform-origin: 65px 94px;
-}
-
-.right-block {
-  animation: rightBlockShake 7s ease-in-out infinite alternate;
-  transform-origin: 155px 94px;
-}
-
-@keyframes leftBlockShake {
-  0% { transform: rotate(0deg) translate(0, 0); }
-  50% { transform: rotate(-3deg) translate(-2px, 1px); }
-  100% { transform: rotate(2deg) translate(1px, -1px); }
-}
-
-@keyframes rightBlockShake {
-  0% { transform: rotate(0deg) translate(0, 0); }
-  50% { transform: rotate(3deg) translate(2px, -1px); }
-  100% { transform: rotate(-2deg) translate(-1px, 1px); }
-}
-
-/* Spark and Warnings */
-.spark-glow {
-  animation: sparkPulse 2s ease-in-out infinite;
-}
-
-@keyframes sparkPulse {
-  0%, 100% { fill-opacity: 0.15; transform: scale(1); }
-  50% { fill-opacity: 0.35; transform: scale(1.1); }
-}
-
-.spark-line {
-  animation: sparkLineFlash 1.5s ease-in-out infinite;
-}
-
-@keyframes sparkLineFlash {
-  0%, 100% { opacity: 0.8; stroke: #ffcf00; }
-  50% { opacity: 1; stroke: #ff5e62; }
-}
-
-.mini-spark {
-  animation: sparkFlash 0.8s ease-in-out infinite alternate;
-}
-
-@keyframes sparkFlash {
-  0% { opacity: 0.2; transform: scale(0.8); }
-  100% { opacity: 1; transform: scale(1.2); }
-}
-
-.disconnected-cable {
-  animation: swingCable 4s ease-in-out infinite alternate;
-  transform-origin: 95px 40px;
-}
-
-.disconnected-cable-2 {
-  animation: swingCable2 5s ease-in-out infinite alternate;
-  transform-origin: 125px 140px;
-}
-
-@keyframes swingCable {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(5deg); }
-}
-
-@keyframes swingCable2 {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(-4deg); }
-}
-
-/* Card Content Typography */
-.error-card-glass h2 {
-  font-size: 32px;
-  font-weight: 900;
-  color: #1a1a1a;
-  margin-bottom: 16px;
-  letter-spacing: -0.5px;
-}
-
-.error-card-glass p {
-  font-size: 16px;
-  color: #555555;
-  margin-bottom: 40px;
-  line-height: 1.6;
-  max-width: 440px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Premium Button with interactive states */
-.error-retry-btn {
-  background: linear-gradient(135deg, #ffcf00 0%, #ffb300 100%);
-  color: #1a1a1a;
-  border: none;
-  padding: 16px 40px;
-  font-size: 16px;
-  font-weight: 800;
-  border-radius: 50px;
-  cursor: pointer;
-  box-shadow: 0 10px 25px rgba(255, 207, 0, 0.4),
-              0 0 0 1px rgba(255, 207, 0, 0.1);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+.se-grid {
   position: relative;
-  overflow: hidden;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* ── Columna de Texto y Acciones ── */
+.se-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.se-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffd700;
+  margin-bottom: 14px;
+}
+
+.se-title {
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.08;
+  letter-spacing: -1px;
+  margin: 0 0 18px;
+}
+
+.se-title-highlight {
+  background: linear-gradient(90deg, #ffd700, #ffa726);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.se-desc {
+  font-size: 15.5px;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.65;
+  margin: 0 0 32px;
+  max-width: 470px;
+}
+
+/* Botones con física táctil LEGO */
+.se-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.se-retry-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  min-width: 260px;
+  gap: 10px;
+  background-color: #ffcf00;
+  color: #111827;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #c29b00, 0 10px 24px rgba(255, 207, 0, 0.25);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
-.error-retry-btn::after {
-  content: '';
-  position: absolute;
-  top: 0; left: -50%; width: 200%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-  transform: skewX(-20deg);
-  transition: 0.75s;
+.se-retry-btn:hover:not(:disabled) {
+  background-color: #ffdb33;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #c29b00, 0 14px 28px rgba(255, 207, 0, 0.32);
 }
 
-.error-retry-btn:hover:not(:disabled) {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 30px rgba(255, 207, 0, 0.5),
-              0 0 0 2px rgba(255, 207, 0, 0.2);
+.se-retry-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #c29b00, 0 6px 12px rgba(255, 207, 0, 0.2);
 }
 
-.error-retry-btn:hover:not(:disabled)::after {
-  left: 120%;
+.se-retry-btn:disabled {
+  cursor: wait;
+  background-color: #ffd700;
+  opacity: 0.9;
 }
 
-.error-retry-btn:active:not(:disabled) {
+.se-retry-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px #1a1a1a, 0 0 0 5px #ffd700;
+}
+
+.se-retry-icon {
+  transition: transform 0.3s ease;
+}
+
+.se-retry-btn:hover:not(:disabled) .se-retry-icon {
+  transform: rotate(45deg);
+}
+
+.se-retry-icon.spinning {
+  animation: seSpin 0.8s linear infinite;
+}
+
+@keyframes seSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.se-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.se-home-link:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.45);
   transform: translateY(-1px);
 }
 
-.error-retry-btn:disabled {
-  background: #e2e8f0;
-  color: #a0aec0;
-  cursor: not-allowed;
-  box-shadow: none;
+/* Tira de estado con stud LEGO 3D */
+.se-status-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 50px;
 }
 
-.btn-arrow {
-  display: inline-block;
-  transition: transform 0.2s ease;
-}
-
-.error-retry-btn:hover .btn-arrow {
-  transform: scale(1.2) rotate(15deg);
-}
-
-/* Spinner for retrying animation */
-.spinner {
-  width: 20px;
-  height: 20px;
-  border: 3px solid rgba(0, 0, 0, 0.1);
-  border-top-color: #1a1a1a;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-  display: inline-block;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-/* Floating Bricks (Background Decoratives) */
-.floating-bricks-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.floating-brick {
-  position: absolute;
-  width: 40px;
-  height: 28px;
-  border-radius: 6px;
-  opacity: 0.65;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-}
-
-.floating-brick::before {
-  content: '';
-  position: absolute;
-  top: -5px;
-  left: 8px;
+.se-status-stud {
   width: 10px;
-  height: 5px;
-  background: inherit;
-  border-radius: 2px;
-  box-shadow: 14px 0 0 0 currentColor;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #e3000b;
+  box-shadow: inset 0 2px rgba(255, 255, 255, 0.45),
+    0 0 10px rgba(227, 0, 11, 0.6);
+  flex-shrink: 0;
 }
 
-.red-brick {
-  background: #ff5e62;
-  color: #cc4549;
-  top: 15%;
-  left: 10%;
-  transform: rotate(-15deg);
-  animation: floatingDecor 6s ease-in-out infinite alternate;
+.se-status-stud.retrying {
+  background-color: #ffd700;
+  box-shadow: inset 0 2px rgba(255, 255, 255, 0.6),
+    0 0 10px rgba(255, 215, 0, 0.7);
 }
 
-.yellow-brick {
-  background: #ffcf00;
-  color: #cca600;
-  bottom: 20%;
-  left: 15%;
-  transform: rotate(20deg);
-  animation: floatingDecor2 8s ease-in-out infinite alternate;
+.se-status-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.65);
 }
 
-.blue-brick {
-  background: #007bff;
-  color: #0062cc;
-  top: 25%;
-  right: 12%;
-  transform: rotate(-25deg);
-  animation: floatingDecor3 7s ease-in-out infinite alternate;
+/* ── Columna Derecha: Manual de Instrucciones / Diorama LEGO ── */
+.se-blueprint {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.green-brick {
-  background: #2ec4b6;
-  color: #249d92;
-  bottom: 18%;
-  right: 18%;
-  transform: rotate(15deg);
-  animation: floatingDecor4 9s ease-in-out infinite alternate;
+.se-blueprint-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
 }
 
-@keyframes floatingDecor {
-  0% { transform: translateY(0) rotate(-15deg); }
-  100% { transform: translateY(-15px) rotate(-5deg); }
+.se-step-number {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #ffd700;
 }
 
-@keyframes floatingDecor2 {
-  0% { transform: translateY(0) rotate(20deg); }
-  100% { transform: translateY(20px) rotate(35deg); }
+.se-part-code {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.45);
 }
 
-@keyframes floatingDecor3 {
-  0% { transform: translateY(0) rotate(-25deg); }
-  100% { transform: translateY(-18px) rotate(-15deg); }
+.se-diorama {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0 4px;
 }
 
-@keyframes floatingDecor4 {
-  0% { transform: translateY(0) rotate(15deg); }
-  100% { transform: translateY(12px) rotate(5deg); }
+.se-brick-svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  overflow: visible;
 }
 
-/* Responsive adjustments */
-@media (max-width: 640px) {
-  .error-card-glass {
-    padding: 40px 24px;
+/* Animación del bloque superior flotando desacoplado */
+.se-brick-top {
+  animation: seHoverBrick 3.4s ease-in-out infinite;
+  transform-origin: 180px 54px;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes seHoverBrick {
+  0%,
+  100% {
+    transform: translateY(-4px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(1deg);
+  }
+}
+
+/* Al presionar Reintentar: el bloque rojo baja y encastra sobre el amarillo */
+.se-stage.is-reconnecting .se-brick-top {
+  animation: seSnapBrick 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite
+    alternate;
+}
+
+@keyframes seSnapBrick {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  65%,
+  100% {
+    transform: translateY(42px) rotate(0deg);
+  }
+}
+
+.se-stage.is-reconnecting .se-snap-guides {
+  opacity: 0.15;
+}
+
+.se-blueprint-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.se-blueprint-divider {
+  width: 16px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Responsividad ── */
+@media (max-width: 900px) {
+  .se-stage {
+    padding: 40px 32px;
+  }
+
+  .se-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .se-desc {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .server-error-container {
+    padding: 20px 16px 48px;
+  }
+
+  .se-stage {
+    padding: 32px 22px;
     border-radius: 20px;
   }
-  .error-card-glass h2 {
-    font-size: 26px;
+
+  .se-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
   }
-  .error-card-glass p {
-    font-size: 15px;
-    margin-bottom: 30px;
-  }
-  .floating-brick {
-    display: none; /* Hide floating background elements on small screens for cleaner space */
+
+  .se-retry-btn,
+  .se-home-link {
+    width: 100%;
+    justify-content: center;
   }
 }
